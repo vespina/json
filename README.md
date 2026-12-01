@@ -229,9 +229,16 @@ can generate SQL Server compatible JSON strings and can sucesfully parse SQL Ser
 ### NOTES
 [1] The JSON string must be generated using Stringify method and INCLUDE the cursor schema. To convert other JSON strings to cursor, use toCursor().
 
-[2] The JSON string must be an array of objects, ex:
-    
-    cJSON = '[{fname: "Victor", lname: "Espina", age: 44}, {fname: "Angel", lname: "Ferreira", age: 40}]'
+[2] The JSON string must be an array of objects with identical properties, e.g.:
+
+    cJSON = ""
+	TEXT TO cJSON NOSHOW
+    [
+	  {"fname": "Victor", "lname": "Espina", "age": 44}, 
+	  {"fname": "Angel", "lname": "Ferreira", "age": 40}
+	]
+	ENDTEXT
+	
     json.toCursor(cJSON, "qteam")
     SELECT qteam
     SCAN
